@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kliring — Panel Repost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="deck">
+
+  <header class="deck__header">
+    <div class="brand">
+      <span class="brand__eyebrow">panel lokal</span>
+      <h1 class="brand__name">KLIRING</h1>
+    </div>
+    <div class="status" id="statusChip" data-state="diam">
+      <span class="status__dot"></span>
+      <span class="status__text" id="statusText">diam</span>
+    </div>
+  </header>
+
+  <section class="counter" aria-label="Hitungan repost terhapus">
+    <div class="counter__board" id="flapBoard">
+      <!-- digit tiles dirender oleh app.js -->
+    </div>
+    <p class="counter__caption">terhapus dari target <span id="targetLabel">0</span> sesi ini</p>
+  </section>
+
+  <section class="step" id="stepConnect" data-done="false">
+    <div class="step__head">
+      <span class="step__number">01</span>
+      <h2 class="step__title">Hubungkan akun</h2>
+    </div>
+    <p class="step__body">
+      Browser asli akan terbuka ke tiktok.com. Login di sana langsung —
+      QR code atau cara biasa, terserah kamu. Begitu masuk, akun kamu
+      terdeteksi otomatis, tidak perlu ketik username.
+    </p>
+    <div class="step__row">
+      <button class="btn btn--outline" id="btnLaunch">Buka TikTok &amp; Login</button>
+      <div class="account" id="accountBadge" data-state="kosong">
+        <span class="account__dot"></span>
+        <span class="account__text" id="accountText">belum terhubung</span>
+      </div>
+      <button class="btn btn--ghost" id="btnDisconnect" hidden>Putuskan</button>
+    </div>
+  </section>
+
+  <section class="step" id="stepRun" data-locked="true">
+    <div class="step__head">
+      <span class="step__number">02</span>
+      <h2 class="step__title">Atur &amp; jalankan</h2>
+    </div>
+    <div class="panel__row panel__row--tight">
+      <label class="field field--small">
+        <span class="field__label">target sesi</span>
+        <input type="number" id="maxPerSession" value="80" min="1" max="500" />
+      </label>
+      <label class="field field--small">
+        <span class="field__label">jeda min (detik)</span>
+        <input type="number" id="delayMin" value="4" min="1" max="60" />
+      </label>
+      <label class="field field--small">
+        <span class="field__label">jeda maks (detik)</span>
+        <input type="number" id="delayMax" value="9" min="1" max="60" />
+      </label>
+    </div>
+    <div class="panel__row">
+      <button class="btn btn--primary" id="btnStart" disabled>Mulai Proses</button>
+      <button class="btn btn--danger" id="btnStop" disabled>Hentikan</button>
+    </div>
+    <p class="step__lock-note" id="lockNote">selesaikan langkah 01 dulu.</p>
+  </section>
+
+  <section class="manifest">
+    <div class="manifest__head">
+      <span>catatan proses</span>
+    </div>
+    <div class="manifest__body" id="logBody">
+      <p class="manifest__placeholder">belum ada aktivitas.</p>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
